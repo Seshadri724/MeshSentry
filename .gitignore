@@ -1,0 +1,45 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Unity meta/cache
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+*.stackdump
+
+# IDE
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.UnityProj
+
+# Native build output (CMake / MSBuild)
+native/build/
+native/build-*/
+native/out/
+*.pdb
+*.ilk
+*.exp
+
+# MeshSentry reports (keep the folder structure, not the generated files)
+Logs/MeshSentry/
+Assets/**/Ready/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

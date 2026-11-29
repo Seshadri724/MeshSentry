@@ -1,0 +1,7 @@
+{
+  "name": "MeshSentry.Unity.Editor",
+  "rootNamespace": "MeshSentry.Unity.Editor",
+  "includePlatforms": ["Editor"],
+  "allowUnsafeCode": false,
+  "autoReferenced": true
+}

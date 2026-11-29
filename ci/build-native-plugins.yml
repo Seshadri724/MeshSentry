@@ -1,0 +1,50 @@
+name: Build Cross-Platform Native Plugins (Win / macOS / Linux)
+
+on:
+  push:
+    paths: ['native/**']
+  workflow_dispatch:
+
+jobs:
+  build-native:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            out_dir: unity/com.meshsentry.unity/Plugins/Windows/x86_64
+            lib_name: meshsentry_core.dll
+          - os: macos-14
+            out_dir: unity/com.meshsentry.unity/Plugins/macOS
+            lib_name: libmeshsentry_core.dylib
+          - os: ubuntu-latest
+            out_dir: unity/com.meshsentry.unity/Plugins/Linux/x86_64
+            lib_name: libmeshsentry_core.so
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure CMake (cgltf + ufbx + meshoptimizer + stb + v-hacd)
+        run: cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release
+      - name: Build Native Core & Tests
+        run: cmake --build native/build --config Release
+      - name: Run Native Verification Suite
+        run: ctest --test-dir native/build -C Release --output-on-failure --verbose
+      - name: Stage Precompiled Unity Plugin Binary
+        shell: bash
+        run: |
+          mkdir -p "${{ matrix.out_dir }}"
+          find native/build -name "${{ matrix.lib_name }}" -exec cp {} "${{ matrix.out_dir }}/${{ matrix.lib_name }}" \;
+      - name: Upload Precompiled Unity Plugin Binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: meshsentry-native-${{ matrix.os }}
+          path: ${{ matrix.out_dir }}/${{ matrix.lib_name }}
+
+  sanitizer-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build & Run ASan + UBSan Native Suite
+        run: |
+          cmake -S native -B native/build-asan -DCMAKE_BUILD_TYPE=Debug -DMESHSENTRY_ENABLE_SANITIZERS=ON
+          cmake --build native/build-asan
+          ctest --test-dir native/build-asan --output-on-failure --verbose

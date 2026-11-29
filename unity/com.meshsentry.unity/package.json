@@ -1,0 +1,24 @@
+{
+  "name": "com.meshsentry.unity",
+  "version": "1.2.0",
+  "displayName": "MeshSentry Pro — AI 3D Asset Sanitizer & Scene Profiler",
+  "description": "Zero-dependency Unity Editor asset-prep engine powered by a compiled C++17 native core (cgltf, ufbx, meshoptimizer, stb_image, V-HACD). Converts raw AI/marketplace .glb/.gltf/.fbx/.obj assets into scored, shipping-ready URP/HDRP/Built-in prefabs with extracted PBR materials, hard-edge-preserving LODs, V-HACD convex colliders, lightmap UVs, batch health reports, a LOD0-aware scene VRAM profiler, and a headless CI pipeline.",
+  "unity": "2022.3",
+  "keywords": [
+    "unity",
+    "glb",
+    "gltf",
+    "fbx",
+    "obj",
+    "lod",
+    "meshoptimizer",
+    "vhacd",
+    "urp",
+    "hdrp",
+    "pbr",
+    "asset-pipeline",
+    "ai-assets",
+    "asset-optimization",
+    "ci"
+  ]
+}

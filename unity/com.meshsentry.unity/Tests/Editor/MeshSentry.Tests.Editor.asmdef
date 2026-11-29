@@ -1,0 +1,6 @@
+{
+  "name": "MeshSentry.Tests.Editor",
+  "references": ["MeshSentry.Unity.Editor"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}
